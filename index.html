@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#070708" />
+  <title>Auva — Pemutar musik gratis untuk Android</title>
+  <meta name="description" content="Auva adalah pemutar musik gratis untuk Android: lirik per kata, chord di atas lirik, Dynamic Island, offline, equalizer, dan Recap. Tanpa iklan, tanpa langganan." />
+  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.6 2.2c.5 2.5-.1 4.2-1.7 6.3-1.9 2.5-4.6 4.2-4.6 8.1A6.1 6.1 0 0 0 12 22.6a6.1 6.1 0 0 0 6.1-6.1c0-2.3-1-4.1-2.5-5.8-.3 1.5-1 2.4-2.1 2.7.9-2.8.2-6.2-1-9.4Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.14v13.72c0 .9.98 1.46 1.75.99l10.02-6.86a1.18 1.18 0 0 0 0-1.98L9.75 4.15A1.18 1.18 0 0 0 8 5.14Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4.2" height="16" rx="1.6"/><rect x="13.8" y="4" width="4.2" height="16" rx="1.6"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.6v12.8c0 .9 1 1.4 1.7.8l8-6.4a1 1 0 0 0 0-1.6l-8-6.4A1 1 0 0 0 5 5.6Z"/><rect x="16.4" y="4.6" width="2.6" height="14.8" rx="1.3"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.6v12.8c0 .9-1 1.4-1.7.8l-8-6.4a1 1 0 0 1 0-1.6l8-6.4A1 1 0 0 1 19 5.6Z"/><rect x="5" y="4.6" width="2.6" height="14.8" rx="1.3"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16.3 3.7a1 1 0 0 1 1.4 0l2.6 2.6a1 1 0 0 1 0 1.4l-2.6 2.6a1 1 0 0 1-1.7-.7V8.4h-1.4c-.9 0-1.7.5-2.2 1.3l-1 1.6-1.2-1.9.8-1.2A4.6 4.6 0 0 1 14.7 6.4H16V4.4a1 1 0 0 1 .3-.7ZM3 6.4h2.5c1.7 0 3.2.9 4.1 2.3l4.6 7.4c.4.7 1.2 1.1 2 1.1H18v-1.8a1 1 0 0 1 1.7-.7l2.6 2.6a1 1 0 0 1 0 1.4l-2.6 2.6a1 1 0 0 1-1.7-.7v-1.4h-1.8a4.6 4.6 0 0 1-3.9-2.1l-4.6-7.4a1.6 1.6 0 0 0-1.3-.7H3a1 1 0 0 1 0-2Zm12.1 2.9 1.5 2.4.9-1.5c.5-.8 1.3-1.3 2.2-1.3H21V7.1h-1.3c-.8 0-1.5.4-1.9 1.1l-2.7 1.1Z"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M7 4.5h9A4.5 4.5 0 0 1 20.5 9v2.5a1 1 0 0 1-2 0V9a2.5 2.5 0 0 0-2.5-2.5H7V8a1 1 0 0 1-1.7.7L2.8 6.2a1 1 0 0 1 0-1.4l2.5-2.5A1 1 0 0 1 7 3v1.5Zm10 15H8a4.5 4.5 0 0 1-4.5-4.5v-2.5a1 1 0 0 1 2 0V15A2.5 2.5 0 0 0 8 17.5h8V16a1 1 0 0 1 1.7-.7l2.5 2.5a1 1 0 0 1 0 1.4l-2.5 2.5A1 1 0 0 1 17 21v-1.5Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.4S3 15.2 3 9.1A4.6 4.6 0 0 1 7.6 4.5c1.8 0 3.4 1 4.4 2.5a5.2 5.2 0 0 1 4.4-2.5A4.6 4.6 0 0 1 21 9.1c0 6.1-9 11.3-9 11.3Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.2l2.8-2.8a1 1 0 1 1 1.4 1.4l-4.5 4.5a1 1 0 0 1-1.4 0L6.8 11.8a1 1 0 1 1 1.4-1.4l2.8 2.8V4a1 1 0 0 1 1-1ZM4 18a1 1 0 0 1 1 1v1h14v-1a1 1 0 1 1 2 0v1.5A1.5 1.5 0 0 1 19.5 22h-15A1.5 1.5 0 0 1 3 20.5V19a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20.3 5.7a1 1 0 0 1 0 1.4l-10 10a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l4.3 4.3 9.3-9.3a1 1 0 0 1 1.4 0Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13.3 4.3a1 1 0 0 1 1.4 0l7 7a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4-1.4l5.3-5.3H3a1 1 0 1 1 0-2h15.6l-5.3-5.3a1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5.3 8.3a1 1 0 0 1 1.4 0l5.3 5.3 5.3-5.3a1 1 0 1 1 1.4 1.4l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></symbol>
+    <symbol id="i-lyrics" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8.6L6 20.4V17H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm3 4.2a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2H8Zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2H8Z"/></symbol>
+    <symbol id="i-island" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="7.4" rx="3.7"/><path d="M7 17.4h10" stroke-width="2" stroke-linecap="round" fill="none" stroke="currentColor"/></symbol>
+    <symbol id="i-eq" viewBox="0 0 24 24"><rect x="3" y="10" width="3" height="11" rx="1.5"/><rect x="8" y="5" width="3" height="16" rx="1.5"/><rect x="13" y="8" width="3" height="13" rx="1.5"/><rect x="18" y="3" width="3" height="18" rx="1.5"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M6.7 9.2c3.6-1.1 7.6-.8 10.7 1a.9.9 0 0 1-.9 1.5c-2.7-1.6-6.2-1.8-9.4-.9a.9.9 0 0 1-.4-1.6Zm.6 3c3-.9 6.3-.6 8.9.9a.75.75 0 1 1-.8 1.3c-2.2-1.3-5.1-1.5-7.7-.8a.75.75 0 0 1-.4-1.4Zm.5 2.7c2.4-.7 5-.5 7 .9a.6.6 0 1 1-.7 1c-1.8-1.2-4-1.4-6.1-.8a.6.6 0 1 1-.2-1.1Z" fill="#0b0b0d"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3.4L3.4 16a1 1 0 0 0 .9 1.5h15.4a1 1 0 0 0 .9-1.5L19 13.4V10a7 7 0 0 0-7-7Z"/><path d="M9.3 19.3a2.9 2.9 0 0 0 5.4 0H9.3Z"/><path d="M4 3.6 20.4 20a1 1 0 0 1-1.4 1.4L2.6 5A1 1 0 0 1 4 3.6Z" class="slash"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-styles" viewBox="0 0 24 24"><path d="M12 2.5 14.7 9l6.8.5-5.2 4.4 1.6 6.6L12 16.9l-5.9 3.6 1.6-6.6L2.5 9.5 9.3 9 12 2.5Z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M9 9v11" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><path d="M4 4h9v2H9.7c-.3 2-1.2 3.7-2.6 5.1.9.7 2 1.2 3.2 1.5l-.6 2c-1.6-.4-3-1.1-4.1-2.1-1.1 1-2.5 1.7-4.1 2.1l-.6-2c1.2-.3 2.3-.8 3.2-1.5C3.7 9.7 2.8 8 2.5 6H4V4Zm14.5 3h2l4 13h-2.1l-1-3.2h-3.8L16.6 20h-2.1l4-13Zm1 2.6-1.4 5.1h2.8l-1.4-5.1Z"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2.2l1.6-6 2.2 12 2.2-15 2.3 18 2.2-12 1.7 6 1.6-3H22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.3 5a1 1 0 0 1 1.4 0L12 9.3 16.3 5a1 1 0 1 1 1.4 1.4L13.4 10.7l4.3 4.3a1 1 0 0 1-1.4 1.4L12 12.1l-4.3 4.3a1 1 0 0 1-1.4-1.4l4.3-4.3L6.3 6.4a1 1 0 0 1 0-1.4Z"/></symbol>
+  </svg>
+
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Auva, ke atas">
+      <img class="brand-mark" src="assets/app-icon.png" alt="" width="30" height="30" />
+      <span class="brand-name">Auva</span>
+    </a>
+    <nav class="nav-links" aria-label="Utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#tampilan">Tampilan</a>
+      <a href="#unduh">Unduh</a>
+    </nav>
+    <button class="btn btn-small btn-ghost donate-btn" type="button" data-donate>
+      <svg class="ic"><use href="#i-heart"/></svg>
+      <span>Dukung</span>
+    </button>
+    <a class="btn btn-small btn-primary" href="#unduh">
+      <svg class="ic"><use href="#i-download"/></svg>
+      Unduh
+    </a>
+  </header>
+
+  <main id="top">
+
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow hero-status reveal"><span class="pulse"></span> Pemutar musik gratis untuk Android</p>
+        <h1 class="reveal">Musik yang <span class="grad">mengikuti</span> kamu.</h1>
+        <p class="lede reveal">Lirik tersinkron per kata, chord di atas lirik, Dynamic Island, dan semua lagumu bisa diputar offline. Tanpa iklan. Tanpa langganan.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary btn-lg" id="downloadHero" href="#unduh">
+            <svg class="ic"><use href="#i-download"/></svg>
+            <span>Unduh untuk Android</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#fitur">
+            <span>Jelajahi fitur</span>
+            <svg class="ic"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <ul class="meta-row reveal">
+          <li><svg class="ic"><use href="#i-check"/></svg> Android 8.0+</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Gratis · GPLv3</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Tanpa iklan</li>
+        </ul>
+      </div>
+
+      <div class="hero-art reveal">
+        <div class="glow g1"></div>
+        <div class="glow g2"></div>
+        <button class="island-demo preset-kaca-cair" id="heroIsland" type="button" aria-label="Ganti lagu di Dynamic Island">
+          <span class="island-art"></span>
+          <span class="island-text"><strong class="island-title">About You</strong><span class="island-artist">Reality Club</span></span>
+          <span class="island-bars"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <div class="phone tilt" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="status"><span>19.56</span><span class="status-right">71%</span></div>
+            <div class="np-top">
+              <span class="round-btn"><svg class="ic"><use href="#i-chevron"/></svg></span>
+              <span class="np-source">Diputar dari Pustaka</span>
+              <span class="round-btn"><svg class="ic"><use href="#i-more"/></svg></span>
+            </div>
+            <div class="art" id="heroArt">
+              <div class="art-blob b1"></div>
+              <div class="art-blob b2"></div>
+              <div class="art-blob b3"></div>
+              <div class="art-caption"><span id="heroArtTitle">2112</span><span>Reality Club</span></div>
+            </div>
+            <div class="track-row">
+              <div class="track-text"><div class="track-title" id="heroTrackTitle">About You</div><p id="heroTrackArtist">Reality Club</p></div>
+              <span class="heart"><svg class="ic"><use href="#i-heart"/></svg></span>
+            </div>
+            <div class="progress">
+              <div class="bar"><i id="heroProgress"></i></div>
+              <div class="times"><span id="heroTime">1:24</span><span>3:18</span></div>
+            </div>
+            <div class="controls">
+              <svg class="ic small"><use href="#i-shuffle"/></svg>
+              <svg class="ic"><use href="#i-prev"/></svg>
+              <button class="play" id="playToggle" type="button" aria-label="Jeda" aria-pressed="true"><svg class="ic"><use href="#i-pause"/></svg></button>
+              <svg class="ic"><use href="#i-next"/></svg>
+              <svg class="ic small"><use href="#i-repeat"/></svg>
+            </div>
+            <div class="lyrics-mini">
+              <p class="lyric dim">And every time I see your face</p>
+              <p class="lyric active" id="heroActiveLine">
+                <span class="w"><b>C</b>I think I</span>
+                <span class="w"><b>G</b>found a</span>
+                <span class="w"><b>Am</b>reason</span>
+              </p>
+              <p class="lyric dim">To stay a little longer</p>
+            </div>
+          </div>
+        </div>
+        <div class="chip-float chip-a"><svg class="ic"><use href="#i-lyrics"/></svg> Lirik per kata</div>
+        <div class="chip-float chip-b"><svg class="ic"><use href="#i-eq"/></svg> Bit-perfect</div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Lirik per kata</span><span class="sep">✦</span>
+        <span>Chord gitar</span><span class="sep">✦</span>
+        <span>Dynamic Island</span><span class="sep">✦</span>
+        <span>20 ikon</span><span class="sep">✦</span>
+        <span>Offline</span><span class="sep">✦</span>
+        <span>Equalizer</span><span class="sep">✦</span>
+        <span>Auva Recap</span><span class="sep">✦</span>
+        <span>Share lirik</span><span class="sep">✦</span>
+      </div>
+    </div>
+
+    <section class="section wrap" id="fitur">
+      <header class="section-head">
+        <h2 class="reveal">Semua yang kamu butuh untuk mendengar.</h2>
+        <p class="section-sub reveal">Bukan daftar fitur yang menumpuk. Setiap bagian dibuat untuk satu hal: membuat musik terasa lebih dekat.</p>
+      </header>
+
+      <article class="feature feature-split reveal">
+        <div class="feature-copy">
+          <span class="feature-kicker"><svg class="ic"><use href="#i-lyrics"/></svg> Lirik &amp; chord</span>
+          <h3>Lirik dan chord, dalam satu tarikan napas.</h3>
+          <p>Lirik muncul tepat saat dinyanyikan — baris demi baris, bahkan kata demi kata. Chord menempel pada kata yang sedang dibunyikan, bukan menumpuk di awal baris.</p>
+          <ul class="ticks">
+            <li>Lirik per kata dari banyak sumber sekaligus</li>
+            <li>Chord gitar, piano, ukulele, dan bass</li>
+            <li>Transpose, capo, versi mudah, dan diagram jari</li>
+            <li>Offset lirik per lagu, plus terjemahan</li>
+          </ul>
+        </div>
+        <div class="feature-visual">
+          <div class="glass-card lyrics-card">
+            <div class="card-top">
+              <span class="card-title">Lirik</span>
+              <div class="seg" id="instrumentTabs" role="tablist" aria-label="Alat musik">
+                <button type="button" class="on" role="tab" aria-selected="true" data-instrument="guitar">Gitar</button>
+                <button type="button" role="tab" aria-selected="false" data-instrument="piano">Piano</button>
+                <button type="button" role="tab" aria-selected="false" data-instrument="ukulele">Ukulele</button>
+              </div>
+            </div>
+            <div class="lyric-line dim"><span class="chord">Am</span> And every time I see</div>
+            <div class="lyric-line dim"><span class="chord">F</span> your face</div>
+            <div class="lyric-line active">
+              <span class="w"><b>C</b>I think I</span>
+              <span class="w"><b>G</b>found a</span>
+              <span class="w"><b>Am</b>reason</span>
+            </div>
+            <p class="lyric-translation" id="lyricTranslation" hidden>aku rasa kutemukan alasan</p>
+            <div class="lyric-line"><span class="chord">F</span> to stay a little longer</div>
+            <div class="chord-preview">
+              <svg id="chordDiagram" viewBox="0 0 120 84" role="img" aria-label="Diagram chord C untuk gitar"></svg>
+              <div class="chord-preview-text"><strong id="chordName">C</strong><span id="chordInstrument">Gitar · fret 3</span></div>
+            </div>
+            <div class="card-foot">
+              <button class="pill" id="lyricsTranslate" type="button" aria-pressed="false"><svg class="ic"><use href="#i-translate"/></svg> Terjemahkan</button>
+              <span class="pill">Offset −0,2 s</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature feature-split flip reveal">
+        <div class="feature-copy">
+          <span class="feature-kicker"><svg class="ic"><use href="#i-island"/></svg> Dynamic Island</span>
+          <h3>Dynamic Island yang benar-benar hidup.</h3>
+          <p>Musik tetap terlihat saat kamu membuka aplikasi lain. Ketuk pulau kecil di atas layar untuk sampul, progres, kontrol, dan lirik yang sedang dinyanyikan.</p>
+          <ul class="ticks">
+            <li>6 preset tampilan, dari klasik sampai kaca cair</li>
+            <li>Warna aksen dan warna teks bisa diatur sendiri</li>
+            <li>Preview langsung di pengaturan, bukan gambar statis</li>
+            <li>Putar, jeda, dan lompat lagu tanpa keluar aplikasi</li>
+          </ul>
+        </div>
+        <div class="feature-visual island-visual">
+          <div class="island-scene">
+            <div class="scene-top"><span>20.14</span><span>▮▮▯ 71%</span></div>
+            <div class="scene-app">Pilihan untuk kamu</div>
+            <div class="scene-row"><div class="scene-cover c1"></div><div class="scene-lines"><i></i><i></i></div></div>
+            <div class="scene-row"><div class="scene-cover c2"></div><div class="scene-lines"><i></i><i></i></div></div>
+            <div class="scene-row"><div class="scene-cover c3"></div><div class="scene-lines"><i></i><i></i></div></div>
+            <button class="island-live preset-kaca-cair" id="sceneIsland" type="button" aria-label="Ganti lagu di Dynamic Island">
+              <span class="island-art"></span>
+              <span class="island-text"><strong class="island-title">About You</strong><span class="island-artist">Reality Club</span></span>
+              <span class="island-bars"><i></i><i></i><i></i><i></i></span>
+            </button>
+          </div>
+          <div class="preset-row" id="islandPresets" role="group" aria-label="Preset Dynamic Island">
+            <button type="button" class="preset on" data-preset="kaca-cair" aria-pressed="true">Kaca Cair</button>
+            <button type="button" class="preset" data-preset="kaca" aria-pressed="false">Kaca</button>
+            <button type="button" class="preset" data-preset="klasik" aria-pressed="false">Klasik</button>
+            <button type="button" class="preset" data-preset="warna-sampul" aria-pressed="false">Warna Sampul</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature feature-split reveal">
+        <div class="feature-copy">
+          <span class="feature-kicker"><svg class="ic"><use href="#i-styles"/></svg> Bagikan &amp; berkarya</span>
+          <h3>Momen kecil, jadi karya.</h3>
+          <p>Bagikan baris favorit sebagai gambar atau video pendek lengkap dengan lagunya. Atau ubah lima lagu dan satu foto menjadi poster video yang bergerak.</p>
+          <ul class="ticks">
+            <li>Rasio 1:1, 4:5, 9:16, dan 16:9</li>
+            <li>Latar kaca, polos, buram, atau gradasi</li>
+            <li>Poster lagu 8–15 detik dengan suara lagu</li>
+            <li>Foto dipotong otomatis, kamu tetap jadi subjek</li>
+          </ul>
+        </div>
+        <div class="feature-visual share-visual">
+          <div class="share-card ratio-916 is-active" data-ratio="916">
+            <div class="share-glow"></div>
+            <div class="share-quote">“I think I found a reason”</div>
+            <div class="share-meta"><span>About You</span><span>Reality Club</span></div>
+          </div>
+          <div class="share-card ratio-11" data-ratio="11">
+            <div class="share-glow alt"></div>
+            <div class="share-quote small">“to stay a little longer”</div>
+            <div class="share-meta"><span>2112</span><span>Reality Club</span></div>
+          </div>
+          <div class="share-card ratio-45" data-ratio="45">
+            <div class="share-glow warm"></div>
+            <div class="share-quote small">“and hold you closer”</div>
+            <div class="share-meta"><span>About You</span><span>Reality Club</span></div>
+          </div>
+          <div class="share-card ratio-169" data-ratio="169">
+            <div class="share-glow alt"></div>
+            <div class="share-quote small">“I think I found a reason”</div>
+            <div class="share-meta"><span>About You</span><span>Reality Club</span></div>
+          </div>
+          <div class="ratio-row" id="ratioRow" role="group" aria-label="Rasio bagikan">
+            <button type="button" class="pill on" data-ratio="916" aria-pressed="true">9:16</button>
+            <button type="button" class="pill" data-ratio="11" aria-pressed="false">1:1</button>
+            <button type="button" class="pill" data-ratio="45" aria-pressed="false">4:5</button>
+            <button type="button" class="pill" data-ratio="169" aria-pressed="false">16:9</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature reveal">
+        <div class="feature-copy center">
+          <span class="feature-kicker"><svg class="ic"><use href="#i-eq"/></svg> Pemutar</span>
+          <h3>Semua musikmu, satu tempat.</h3>
+          <p>Streaming, file lokal, unduhan offline, dan equalizer yang mudah. Satu aplikasi, satu perpustakaan.</p>
+        </div>
+        <div class="bento">
+          <div class="bento-card b-wide">
+            <div class="bento-head"><h4>Bawa playlist dari Spotify</h4><span class="bento-icon"><svg class="ic"><use href="#i-spotify"/></svg></span></div>
+            <p>Tempel tautan playlist atau album, atau hubungkan akun untuk membawa semua playlist dan lagu yang kamu sukai.</p>
+            <div class="mini-list">
+              <span class="mini-row"><i class="dot"></i> Liked Songs <em>128</em></span>
+              <span class="mini-row"><i class="dot alt"></i> Late Night Drive <em>42</em></span>
+              <span class="mini-row"><i class="dot warm"></i> Daily Mix 1 <em>50</em></span>
+            </div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-head"><h4>Offline tanpa drama</h4><span class="bento-icon"><svg class="ic"><use href="#i-offline"/></svg></span></div>
+            <p>Unduh lagu dan putar tanpa internet. Musik di HP-mu juga ikut terbaca.</p>
+          </div>
+          <div class="bento-card">
+            <div class="bento-head"><h4>Equalizer yang mudah</h4><span class="bento-icon"><svg class="ic"><use href="#i-eq"/></svg></span></div>
+            <p>Pilih preset, atau geser Bass, Vokal, dan Treble. Yang suka detail bisa atur per frekuensi.</p>
+            <div class="eq-bars"><i style="--h:38%"></i><i style="--h:64%"></i><i style="--h:46%"></i><i style="--h:82%"></i><i style="--h:58%"></i><i style="--h:72%"></i><i style="--h:34%"></i></div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-head"><h4>Gaya suara</h4><span class="bento-icon"><svg class="ic"><use href="#i-styles"/></svg></span></div>
+            <p>Normal, Sped Up, Slowed + Reverb, Nightcore, Lo-fi, 8D, dan Concert. Sekali ketuk dari pemutar.</p>
+            <div class="chip-row" id="styleChips" role="group" aria-label="Gaya suara">
+              <button type="button" class="pill" data-style="sped" aria-pressed="false">Sped Up</button>
+              <button type="button" class="pill" data-style="lofi" aria-pressed="false">Lo-fi</button>
+              <button type="button" class="pill" data-style="8d" aria-pressed="false">8D</button>
+            </div>
+            <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="bento-card">
+            <div class="bento-head"><h4>Kenali lagu</h4><span class="bento-icon"><svg class="ic"><use href="#i-mic"/></svg></span></div>
+            <p>Dengar lagu enak di kafe? Ketuk mikrofon, Auva mendengarkan sebentar lalu memberi tahu judulnya.</p>
+            <div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="bento-card b-wide">
+            <div class="bento-head"><h4>Satu panel untuk semuanya</h4><span class="bento-icon"><svg class="ic"><use href="#i-panel"/></svg></span></div>
+            <p>Timer tidur, mode ambient, tempo dan nada, mulai radio, sampai buat poster — langsung dari pemutar.</p>
+            <div class="chip-row"><span class="pill">Timer tidur</span><span class="pill">Ambient</span><span class="pill">Tempo</span><span class="pill">Radio</span><span class="pill">Poster</span></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature feature-split flip reveal">
+        <div class="feature-copy">
+          <span class="feature-kicker"><svg class="ic"><use href="#i-wave"/></svg> Auva Recap</span>
+          <h3>Tahunmu, dalam bentuk cerita.</h3>
+          <p>Menit mendengarkan, lagu dan artis teratas, dan streak harian yang terus menyala. Recap hadir sebagai cerita yang bisa dibagikan, bukan tabel angka.</p>
+          <ul class="ticks">
+            <li>Cerita bergaya story, siap dibagikan</li>
+            <li>Streak harian dan bagian terbaik tahunmu</li>
+            <li>Poster Recap dengan foto dan warna sampul</li>
+          </ul>
+        </div>
+        <div class="feature-visual recap-visual">
+          <div class="recap-card">
+            <p class="recap-kicker">Auva Recap</p>
+            <p class="recap-big"><span class="recap-num" id="recapMinutes" data-count="1284">1.284</span><span>menit</span></p>
+            <p class="recap-sub">Mendengarkan di 2026</p>
+            <div class="recap-rows">
+              <div><span>Artis teratas</span><strong>Reality Club</strong></div>
+              <div><span>Lagu teratas</span><strong>About You</strong></div>
+              <div><span>Streak</span><strong>6 hari 🔥</strong></div>
+            </div>
+            <div class="recap-bars"><i style="--h:32%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:54%"></i><i style="--h:82%"></i><i style="--h:70%"></i><i style="--h:94%"></i></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="feature reveal" id="tampilan">
+        <div class="feature-copy center">
+          <span class="feature-kicker"><svg class="ic"><use href="#i-theme"/></svg> Personalisasi</span>
+          <h3>Dibuat untuk kamu.</h3>
+          <p>20 pilihan ikon, tema gelap atau terang, gaya Kaca atau Datar. Semuanya bisa diganti tanpa menutup pemutar.</p>
+        </div>
+        <div class="personal-grid">
+          <div class="personal-card">
+            <p class="personal-label">Ikon aplikasi</p>
+            <div class="icon-grid">
+              <span class="app-icon iv1"></span><span class="app-icon iv2"></span><span class="app-icon iv3"></span><span class="app-icon iv4"></span>
+              <span class="app-icon iv5"></span><span class="app-icon iv6"></span><span class="app-icon iv7"></span><span class="app-icon iv8"></span>
+              <span class="app-icon iv9"></span><span class="app-icon iv10"></span><span class="app-icon iv11"></span><span class="app-icon iv12"></span>
+            </div>
+            <p class="personal-note">+ 8 varian lagi</p>
+          </div>
+          <div class="personal-card">
+            <p class="personal-label">Tema</p>
+            <div class="theme-row" id="themeMode" role="group" aria-label="Mode tema">
+              <button type="button" class="theme-swatch dark on" data-theme="dark" aria-pressed="true">Gelap</button>
+              <button type="button" class="theme-swatch light" data-theme="light" aria-pressed="false">Terang</button>
+            </div>
+            <div class="theme-row" id="themeMaterial" role="group" aria-label="Gaya permukaan">
+              <button type="button" class="theme-swatch glass on" data-material="glass" aria-pressed="true">Kaca</button>
+              <button type="button" class="theme-swatch flat" data-material="flat" aria-pressed="false">Datar</button>
+            </div>
+            <div class="theme-preview" id="themePreview">
+              <span class="tp-art"></span>
+              <span class="tp-text"><strong>About You</strong><span>Reality Club</span></span>
+              <span class="tp-pill" id="tpPill">Kaca</span>
+            </div>
+            <p class="personal-note">Kaca cair aktif secara bawaan.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section wrap download-section" id="unduh">
+      <div class="download-card reveal">
+        <div class="download-glow"></div>
+        <div class="download-head">
+          <img src="assets/app-icon.png" alt="" class="download-icon" width="72" height="72" />
+          <div>
+            <h2>Pasang Auva di Android-mu. <span class="version-badge" id="versionBadge">APK</span></h2>
+          </div>
+        </div>
+        <p class="download-sub">APK dari build terakhir. Android 8.0 atau lebih baru.</p>
+
+        <div class="download-facts">
+          <span>Android 8.0+</span><span>APK · arm64-v8a</span><span>GPLv3</span><span>Tanpa iklan</span>
+        </div>
+
+        <div class="download-actions">
+          <a class="btn btn-primary btn-xl" id="downloadBtn" href="https://github.com/zeen112/Auva/releases/latest/download/app-prod-arm64-v8a-release.apk" download>
+            <svg class="ic"><use href="#i-download"/></svg>
+            <span class="btn-stack"><strong>Unduh APK</strong><small id="downloadMeta">Menyiapkan tautan…</small></span>
+          </a>
+        </div>
+
+        <div class="build-status" id="buildStatus">
+          <span class="status-dot"></span>
+          <span id="buildStatusText">Mengambil build terakhir…</span>
+        </div>
+
+        <ol class="steps">
+          <li><span class="step-n">01</span><div><strong>Unduh APK</strong><p>Ketuk tombol di atas dan simpan berkasnya.</p></div></li>
+          <li><span class="step-n">02</span><div><strong>Izinkan pemasangan</strong><p>Jika diminta, aktifkan “Instal aplikasi tak dikenal” untuk browser atau pengelola berkas.</p></div></li>
+          <li><span class="step-n">03</span><div><strong>Pasang &amp; buka</strong><p>Buka APK, pilih Pasang, lalu masuk ke perpustakaanmu.</p></div></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top wrap">
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="assets/app-icon.png" alt="" width="28" height="28" />
+        <span class="brand-name">Auva</span>
+      </a>
+      <p class="footer-tag">Musik yang mengikuti kamu.</p>
+      <div class="footer-actions">
+        <button class="btn btn-small btn-ghost" type="button" data-donate>
+          <svg class="ic"><use href="#i-heart"/></svg> Dukung
+        </button>
+        <a class="btn btn-small btn-ghost" href="#unduh">
+          <svg class="ic"><use href="#i-download"/></svg> Unduh APK
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom wrap">
+      <span>© 2026 Auva · GPLv3</span>
+      <span>Dibuat untuk Android · Tanpa iklan</span>
+    </div>
+  </footer>
+
+  <div class="modal" id="donateModal" hidden>
+    <div class="modal-scrim" data-close-donate></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="donateTitle" aria-describedby="donateSub">
+      <button class="modal-close" type="button" data-close-donate aria-label="Tutup">
+        <svg class="ic"><use href="#i-close"/></svg>
+      </button>
+      <div class="modal-head">
+        <span class="modal-art"><svg class="ic"><use href="#i-heart"/></svg></span>
+        <div>
+          <h2 id="donateTitle">Dukung Auva</h2>
+          <p id="donateSub">Auva gratis dan tanpa iklan. Kalau kamu suka, traktir kopi.</p>
+        </div>
+      </div>
+
+      <div class="qris-frame">
+        <img id="qrisImage" src="assets/qris.jpg" alt="Kode QRIS untuk donasi Auva" width="1280" height="1280" />
+        <div class="qris-missing" id="qrisMissing" hidden>
+          <span class="qris-word">QRIS</span>
+          <p>Gambar QRIS belum tersedia.</p>
+        </div>
+      </div>
+
+      <p class="merchant-label">Nama merchant</p>
+      <p class="merchant-name">who's ky?</p>
+      <p class="modal-note">Pindai dengan e-wallet atau m-banking. Nominal bebas.</p>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="qrisSave" href="assets/qris.jpg" download="qris-auva.jpg">
+          <svg class="ic"><use href="#i-download"/></svg> Simpan QRIS
+        </a>
+        <button class="btn btn-ghost" id="qrisShare" type="button">
+          <svg class="ic"><use href="#i-arrow"/></svg> Bagikan
+        </button>
+      </div>
+      <p class="modal-foot">Sukarela, semua fitur tetap gratis.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
