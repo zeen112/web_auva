@@ -61,11 +61,10 @@
 
     const apk = release?.assets?.find((a) => a.name.endsWith(".apk"));
     if (apk) {
-      const arch = apk.name.match(/arm64-v8a|armeabi-v7a|x86_64|universal/)?.[0];
       const version = cleanVersion(release.tag_name);
       if (btn) { btn.href = apk.browser_download_url; btn.setAttribute("download", ""); }
       if (hero) hero.href = apk.browser_download_url;
-      if (meta) meta.textContent = [version && `v${version}`, mb(apk.size), arch].filter(Boolean).join(" · ");
+      if (meta) meta.textContent = [version && `v${version}`, mb(apk.size)].filter(Boolean).join(" · ");
       if (badge && version) badge.textContent = `v${version}`;
     } else if (meta) {
       meta.textContent = "Ketuk untuk mengunduh APK terbaru";
@@ -86,9 +85,9 @@
 
   /* ---------------- tracks ---------------- */
   const TRACKS = [
-    { title: "About You", artist: "Reality Club", album: "2112", a1: "#fa2d48", a2: "#ff9a5c", a3: "#2bd9c7" },
-    { title: "To the Bone", artist: "Pamungkas", album: "Walk the Talk", a1: "#ff9a5c", a2: "#b46bff", a3: "#2b5cd9" },
-    { title: "Evaluasi", artist: "Hindia", album: "Menari dengan Bayangan", a1: "#2bd9c7", a2: "#b46bff", a3: "#fa2d48" },
+    { title: "2112", artist: "Reality Club", album: "What Do You Really Know?", cover: "assets/covers/2112.jpg", a1: "#fa2d48", a2: "#ff9a5c", a3: "#2bd9c7" },
+    { title: "To the Bone", artist: "Pamungkas", album: "Flying Solo", cover: "assets/covers/to-the-bone.jpg", a1: "#ff9a5c", a2: "#b46bff", a3: "#2b5cd9" },
+    { title: "Evaluasi", artist: "Hindia", album: "Menari Dengan Bayangan", cover: "assets/covers/evaluasi.jpg", a1: "#2bd9c7", a2: "#b46bff", a3: "#fa2d48" },
   ];
   let trackIndex = 0;
   function applyTrack(index) {
@@ -96,7 +95,7 @@
     document.querySelectorAll(".island-title").forEach((el) => { el.textContent = t.title; });
     document.querySelectorAll(".island-artist").forEach((el) => { el.textContent = t.artist; });
     document.querySelectorAll(".island-art").forEach((el) => {
-      el.style.background = `conic-gradient(from 220deg, ${t.a1}, ${t.a2}, ${t.a3}, ${t.a1})`;
+      el.style.backgroundImage = `url(${t.cover})`;
     });
     const art = $("heroArt");
     if (art) {
@@ -104,15 +103,50 @@
       art.style.setProperty("--a2", t.a2);
       art.style.setProperty("--a3", t.a3);
     }
+    const cover = $("heroCover");
+    if (cover) cover.src = t.cover;
     const title = $("heroTrackTitle");
     const artist = $("heroTrackArtist");
-    const album = $("heroArtTitle");
+    const artTitle = $("heroArtTitle");
+    const artArtist = $("heroArtArtist");
     if (title) title.textContent = t.title;
     if (artist) artist.textContent = t.artist;
-    if (album) album.textContent = t.album;
+    if (artTitle) artTitle.textContent = t.title;
+    if (artArtist) artArtist.textContent = t.artist;
   }
-  document.querySelectorAll("#heroIsland, #sceneIsland").forEach((btn) => {
-    btn.addEventListener("click", () => applyTrack(++trackIndex));
+
+  function stepTrack(delta) {
+    trackIndex = (trackIndex + delta + TRACKS.length) % TRACKS.length;
+    applyTrack(trackIndex);
+  }
+  $("phonePrev")?.addEventListener("click", () => stepTrack(-1));
+  $("phoneNext")?.addEventListener("click", () => stepTrack(1));
+  document.querySelectorAll("[data-track]").forEach((button) => {
+    button.addEventListener("click", () => stepTrack(Number(button.dataset.track)));
+  });
+
+  /* ---------------- expanded Dynamic Island, inside the mockup ---------------- */
+  const islandExpanded = [...document.querySelectorAll(".island-expanded")];
+  function closeIslands() {
+    islandExpanded.forEach((panel) => { panel.hidden = true; });
+    document.querySelectorAll(".island-demo.is-expanded, .island-live.is-expanded").forEach((el) => el.classList.remove("is-expanded"));
+    document.querySelectorAll(".island-main[aria-expanded]").forEach((button) => button.setAttribute("aria-expanded", "false"));
+  }
+  function toggleIsland(trigger, panel) {
+    if (!trigger || !panel) return;
+    const willOpen = panel.hidden;
+    closeIslands();
+    if (!willOpen) return;
+    panel.hidden = false;
+    trigger.classList.add("is-expanded");
+    trigger.querySelector(".island-main")?.setAttribute("aria-expanded", "true");
+  }
+  document.querySelectorAll(".island-main[aria-controls]").forEach((button) => {
+    button.addEventListener("click", () => toggleIsland(button.closest(".island-demo, .island-live"), $(button.getAttribute("aria-controls"))));
+  });
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".island-demo") || event.target.closest(".island-live")) return;
+    closeIslands();
   });
 
   /* ---------------- island presets ---------------- */
@@ -224,27 +258,29 @@
   let lineTimer = null;
 
   function renderLine(index) {
-    if (!activeLine) return;
-    activeLine.innerHTML = LINES[index % LINES.length]
-      .map(([chord, text]) => `<span class="w"><b>${chord}</b>${text}</span>`)
-      .join(" ");
+    const parts = LINES[index % LINES.length];
+    if (activeLine) {
+      activeLine.innerHTML = parts.map(([chord, text]) => `<span class="w"><b>${chord}</b>${text}</span>`).join(" ");
+    }
+    document.querySelectorAll(".ip-lyric").forEach((el) => { el.textContent = parts.map(([, text]) => text).join(" "); });
   }
   function tick() {
     percent = (percent + 0.7) % 100;
     if (progress) progress.style.width = `${percent}%`;
-    if (time) {
-      const seconds = Math.round((percent / 100) * 198);
-      time.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-    }
+    document.querySelectorAll(".ip-bar").forEach((el) => { el.style.width = `${percent}%`; });
+    const seconds = Math.round((percent / 100) * 198);
+    const label = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    if (time) time.textContent = label;
+    document.querySelectorAll(".ip-time").forEach((el) => { el.textContent = label; });
   }
   function setPlaying(on) {
     playing = on;
-    if (play) {
-      play.setAttribute("aria-pressed", String(on));
-      play.setAttribute("aria-label", on ? "Jeda" : "Putar");
-      const use = play.querySelector("use");
+    [$("playToggle"), ...document.querySelectorAll("[data-play]")].filter(Boolean).forEach((button) => {
+      button.setAttribute("aria-pressed", String(on));
+      button.setAttribute("aria-label", on ? "Jeda" : "Putar");
+      const use = button.querySelector("use");
       if (use) use.setAttribute("href", on ? "#i-pause" : "#i-play");
-    }
+    });
     clearInterval(progressTimer);
     clearInterval(lineTimer);
     if (on) {
@@ -253,6 +289,9 @@
     }
   }
   play?.addEventListener("click", () => setPlaying(!playing));
+  document.querySelectorAll("[data-play]").forEach((button) => {
+    button.addEventListener("click", () => setPlaying(!playing));
+  });
   if (reduced) setPlaying(false);
 
   /* ---------------- share ratios ---------------- */
@@ -267,11 +306,17 @@
       b.setAttribute("aria-pressed", String(on));
     });
     document.querySelectorAll(".share-card").forEach((card) => {
-      const on = card.dataset.ratio === ratio;
-      card.classList.toggle("is-active", on);
-      card.classList.toggle("is-dim", !on);
+      card.classList.toggle("is-active", card.dataset.ratio === ratio);
     });
-    document.querySelector(".share-visual")?.classList.toggle("wide", ratio === "169");
+  });
+  document.addEventListener("click", (event) => {
+    if (!ratios) return;
+    if (event.target.closest("#ratioRow") || event.target.closest(".share-visual")) return;
+    ratios.querySelectorAll("button").forEach((b) => {
+      b.classList.remove("on");
+      b.setAttribute("aria-pressed", "false");
+    });
+    document.querySelectorAll(".share-card").forEach((card) => card.classList.remove("is-active"));
   });
 
   /* ---------------- audio style chips ---------------- */
@@ -322,6 +367,30 @@
       b.setAttribute("aria-pressed", String(on));
     });
     updateThemePreview();
+  });
+
+  /* ---------------- icon shape & size ---------------- */
+  const iconGrid = document.querySelector(".icon-grid");
+  function wireSeg(containerId, attr, onChange) {
+    const container = $(containerId);
+    container?.addEventListener("click", (event) => {
+      const button = event.target.closest(`button[data-${attr}]`);
+      if (!button) return;
+      container.querySelectorAll("button").forEach((b) => {
+        const on = b === button;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      onChange(button.dataset[attr]);
+    });
+  }
+  wireSeg("iconShape", "shape", (shape) => {
+    iconGrid?.classList.toggle("shape-circle", shape === "circle");
+    iconGrid?.classList.toggle("shape-rounded", shape === "rounded");
+  });
+  wireSeg("iconSize", "size", (size) => {
+    iconGrid?.classList.toggle("size-sm", size === "sm");
+    iconGrid?.classList.toggle("size-lg", size === "lg");
   });
 
   /* ---------------- recap count-up ---------------- */
@@ -388,37 +457,159 @@
   const qrisImage = $("qrisImage");
   const qrisMissing = $("qrisMissing");
   const qrisSave = $("qrisSave");
+  const qrisShare = $("qrisShare");
+
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = reject;
+      image.src = src;
+    });
+  }
+  function roundedRect(ctx, x, y, w, h, r) {
+    if (typeof ctx.roundRect === "function") {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      return;
+    }
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  /** The QRIS card as one image: code, merchant, and the notes around it. */
+  async function donateCardBlob() {
+    try {
+      const image = await loadImage("assets/qris.jpg");
+      const W = 1080;
+      const H = 1440;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const background = ctx.createLinearGradient(0, 0, W, H);
+      background.addColorStop(0, "#17171c");
+      background.addColorStop(1, "#070708");
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, W, H);
+      const glow = ctx.createRadialGradient(W * 0.82, 40, 0, W * 0.82, 40, W * 0.8);
+      glow.addColorStop(0, "rgba(250,45,72,.4)");
+      glow.addColorStop(1, "rgba(250,45,72,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = "center";
+      const font = (weight, size) => `${weight} ${size}px "SF Pro Display", "Segoe UI", Roboto, sans-serif`;
+      ctx.fillStyle = "#f5f5f7";
+      ctx.font = font(800, 64);
+      ctx.fillText("Dukung Auva", W / 2, 152);
+      ctx.fillStyle = "rgba(255,255,255,.55)";
+      ctx.font = font(500, 32);
+      ctx.fillText("Traktir kopi untuk Auva", W / 2, 204);
+      const qx = 120;
+      const qy = 258;
+      const qs = W - 240;
+      ctx.fillStyle = "#fff";
+      roundedRect(ctx, qx, qy, qs, qs, 44);
+      ctx.fill();
+      const inset = 26;
+      ctx.drawImage(image, qx + inset, qy + inset, qs - inset * 2, qs - inset * 2);
+      let y = qy + qs + 78;
+      ctx.fillStyle = "rgba(255,255,255,.5)";
+      ctx.font = font(600, 30);
+      ctx.fillText("NAMA MERCHANT", W / 2, y);
+      y += 64;
+      ctx.fillStyle = "#f5f5f7";
+      ctx.font = font(800, 56);
+      ctx.fillText("who's ky?", W / 2, y);
+      y += 78;
+      ctx.fillStyle = "rgba(255,255,255,.72)";
+      ctx.font = font(500, 34);
+      ctx.fillText("Pindai dengan e-wallet atau m-banking.", W / 2, y);
+      y += 50;
+      ctx.fillText("Nominal bebas.", W / 2, y);
+      ctx.fillStyle = "rgba(255,255,255,.42)";
+      ctx.font = font(500, 28);
+      ctx.fillText("Sukarela, semua fitur tetap gratis.", W / 2, H - 64);
+      return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    } catch {
+      return null;
+    }
+  }
+
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  qrisSave?.addEventListener("click", async () => {
+    const blob = await donateCardBlob();
+    if (blob) {
+      downloadBlob(blob, "auva-dukung.png");
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = "assets/qris.jpg";
+    link.download = "qris-auva.jpg";
+    document.body.append(link);
+    link.click();
+    link.remove();
+  });
+
+  if (qrisShare && !navigator.share) qrisShare.hidden = true;
+  qrisShare?.addEventListener("click", async () => {
+    const blob = await donateCardBlob();
+    if (blob) {
+      const file = new File([blob], "auva-dukung.png", { type: "image/png" });
+      if (navigator.canShare?.({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "Dukung Auva", text: "Kartu QRIS Auva" });
+          return;
+        } catch { /* fall through to a text share */ }
+      }
+    }
+    try {
+      await navigator.share({ title: "Dukung Auva", text: "Dukung Auva — traktir kopi", url: location.href });
+    } catch { /* the user cancelled */ }
+  });
+
   if (qrisImage) {
     const unavailable = () => {
       qrisImage.hidden = true;
       if (qrisMissing) qrisMissing.hidden = false;
       if (qrisSave) {
+        qrisSave.disabled = true;
         qrisSave.classList.add("is-disabled");
         qrisSave.setAttribute("aria-disabled", "true");
-        qrisSave.removeAttribute("href");
-        qrisSave.removeAttribute("download");
       }
     };
     qrisImage.addEventListener("error", unavailable);
     if (qrisImage.complete && qrisImage.naturalWidth === 0) unavailable();
   }
-  const qrisShare = $("qrisShare");
-  if (qrisShare && !navigator.share) qrisShare.hidden = true;
-  qrisShare?.addEventListener("click", async () => {
-    try {
-      if (qrisImage?.src) {
-        const response = await fetch(qrisImage.src);
-        const blob = await response.blob();
-        const file = new File([blob], "qris-auva.jpg", { type: blob.type || "image/jpeg" });
-        if (navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ files: [file], title: "Dukung Auva", text: "QRIS untuk mendukung Auva" });
-          return;
-        }
-      }
-    } catch { /* fall back to a text share */ }
-    try {
-      await navigator.share({ title: "Dukung Auva", text: "Dukung Auva — traktir kopi", url: location.href });
-    } catch { /* the user cancelled */ }
+
+  /* ---------------- keep the page out of inspect tools ---------------- */
+  document.addEventListener("contextmenu", (event) => event.preventDefault());
+  document.addEventListener("keydown", (event) => {
+    const key = event.key.toUpperCase();
+    const blocked = event.key === "F12"
+      || (event.ctrlKey && event.shiftKey && ["I", "J", "C"].includes(key))
+      || (event.ctrlKey && key === "U")
+      || (event.metaKey && event.altKey && ["I", "J", "C"].includes(key))
+      || (event.metaKey && key === "U");
+    if (blocked) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
   });
 
   applyTrack(0);

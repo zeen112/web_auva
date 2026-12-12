@@ -53,7 +53,7 @@
       <a href="#tampilan">Tampilan</a>
       <a href="#unduh">Unduh</a>
     </nav>
-    <button class="btn btn-small btn-ghost donate-btn" type="button" data-donate>
+    <button class="btn btn-small btn-ghost donate-btn" type="button" data-donate aria-label="Dukung Auva">
       <svg class="ic"><use href="#i-heart"/></svg>
       <span>Dukung</span>
     </button>
@@ -90,12 +90,24 @@
       <div class="hero-art reveal">
         <div class="glow g1"></div>
         <div class="glow g2"></div>
-        <button class="island-demo preset-kaca-cair" id="heroIsland" type="button" aria-label="Ganti lagu di Dynamic Island">
-          <span class="island-art"></span>
-          <span class="island-text"><strong class="island-title">About You</strong><span class="island-artist">Reality Club</span></span>
-          <span class="island-bars"><i></i><i></i><i></i><i></i></span>
-        </button>
-        <div class="phone tilt" aria-hidden="true">
+        <div class="island-demo preset-kaca-cair" id="heroIsland">
+          <button class="island-main" type="button" aria-expanded="false" aria-controls="heroIslandPanel" aria-label="Buka Dynamic Island">
+            <span class="island-art"></span>
+            <span class="island-text"><strong class="island-title">2112</strong><span class="island-artist">Reality Club</span></span>
+            <span class="island-bars"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <div class="island-expanded" id="heroIslandPanel" hidden>
+            <div class="ip-progress"><i class="ip-bar"></i></div>
+            <div class="ip-times"><span class="ip-time">1:24</span><span>3:18</span></div>
+            <div class="ip-controls">
+              <button type="button" data-track="-1" aria-label="Lagu sebelumnya"><svg class="ic"><use href="#i-prev"/></svg></button>
+              <button type="button" class="ip-play" data-play aria-label="Jeda" aria-pressed="true"><svg class="ic"><use href="#i-pause"/></svg></button>
+              <button type="button" data-track="1" aria-label="Lagu berikutnya"><svg class="ic"><use href="#i-next"/></svg></button>
+            </div>
+            <p class="ip-lyric">I think I found a reason</p>
+          </div>
+        </div>
+        <div class="phone tilt" role="group" aria-label="Contoh pemutar musik">
           <div class="phone-screen">
             <div class="status"><span>19.56</span><span class="status-right">71%</span></div>
             <div class="np-top">
@@ -107,10 +119,11 @@
               <div class="art-blob b1"></div>
               <div class="art-blob b2"></div>
               <div class="art-blob b3"></div>
-              <div class="art-caption"><span id="heroArtTitle">2112</span><span>Reality Club</span></div>
+              <img class="art-img" id="heroCover" src="assets/covers/2112.jpg" alt="" width="300" height="300" />
+              <div class="art-caption"><span id="heroArtTitle">2112</span><span id="heroArtArtist">Reality Club</span></div>
             </div>
             <div class="track-row">
-              <div class="track-text"><div class="track-title" id="heroTrackTitle">About You</div><p id="heroTrackArtist">Reality Club</p></div>
+              <div class="track-text"><div class="track-title" id="heroTrackTitle">2112</div><p id="heroTrackArtist">Reality Club</p></div>
               <span class="heart"><svg class="ic"><use href="#i-heart"/></svg></span>
             </div>
             <div class="progress">
@@ -119,9 +132,9 @@
             </div>
             <div class="controls">
               <svg class="ic small"><use href="#i-shuffle"/></svg>
-              <svg class="ic"><use href="#i-prev"/></svg>
+              <button class="ctrl" id="phonePrev" type="button" aria-label="Lagu sebelumnya"><svg class="ic"><use href="#i-prev"/></svg></button>
               <button class="play" id="playToggle" type="button" aria-label="Jeda" aria-pressed="true"><svg class="ic"><use href="#i-pause"/></svg></button>
-              <svg class="ic"><use href="#i-next"/></svg>
+              <button class="ctrl" id="phoneNext" type="button" aria-label="Lagu berikutnya"><svg class="ic"><use href="#i-next"/></svg></button>
               <svg class="ic small"><use href="#i-repeat"/></svg>
             </div>
             <div class="lyrics-mini">
@@ -221,11 +234,23 @@
             <div class="scene-row"><div class="scene-cover c1"></div><div class="scene-lines"><i></i><i></i></div></div>
             <div class="scene-row"><div class="scene-cover c2"></div><div class="scene-lines"><i></i><i></i></div></div>
             <div class="scene-row"><div class="scene-cover c3"></div><div class="scene-lines"><i></i><i></i></div></div>
-            <button class="island-live preset-kaca-cair" id="sceneIsland" type="button" aria-label="Ganti lagu di Dynamic Island">
-              <span class="island-art"></span>
-              <span class="island-text"><strong class="island-title">About You</strong><span class="island-artist">Reality Club</span></span>
-              <span class="island-bars"><i></i><i></i><i></i><i></i></span>
-            </button>
+            <div class="island-live preset-kaca-cair" id="sceneIsland">
+              <button class="island-main" type="button" aria-expanded="false" aria-controls="sceneIslandPanel" aria-label="Buka Dynamic Island">
+                <span class="island-art"></span>
+                <span class="island-text"><strong class="island-title">2112</strong><span class="island-artist">Reality Club</span></span>
+                <span class="island-bars"><i></i><i></i><i></i><i></i></span>
+              </button>
+              <div class="island-expanded" id="sceneIslandPanel" hidden>
+                <div class="ip-progress"><i class="ip-bar"></i></div>
+                <div class="ip-times"><span class="ip-time">1:24</span><span>3:18</span></div>
+                <div class="ip-controls">
+                  <button type="button" data-track="-1" aria-label="Lagu sebelumnya"><svg class="ic"><use href="#i-prev"/></svg></button>
+                  <button type="button" class="ip-play" data-play aria-label="Jeda" aria-pressed="true"><svg class="ic"><use href="#i-pause"/></svg></button>
+                  <button type="button" data-track="1" aria-label="Lagu berikutnya"><svg class="ic"><use href="#i-next"/></svg></button>
+                </div>
+                <p class="ip-lyric">I think I found a reason</p>
+              </div>
+            </div>
           </div>
           <div class="preset-row" id="islandPresets" role="group" aria-label="Preset Dynamic Island">
             <button type="button" class="preset on" data-preset="kaca-cair" aria-pressed="true">Kaca Cair</button>
@@ -249,25 +274,27 @@
           </ul>
         </div>
         <div class="feature-visual share-visual">
-          <div class="share-card ratio-916 is-active" data-ratio="916">
-            <div class="share-glow"></div>
-            <div class="share-quote">“I think I found a reason”</div>
-            <div class="share-meta"><span>About You</span><span>Reality Club</span></div>
-          </div>
-          <div class="share-card ratio-11" data-ratio="11">
-            <div class="share-glow alt"></div>
-            <div class="share-quote small">“to stay a little longer”</div>
-            <div class="share-meta"><span>2112</span><span>Reality Club</span></div>
-          </div>
-          <div class="share-card ratio-45" data-ratio="45">
-            <div class="share-glow warm"></div>
-            <div class="share-quote small">“and hold you closer”</div>
-            <div class="share-meta"><span>About You</span><span>Reality Club</span></div>
-          </div>
-          <div class="share-card ratio-169" data-ratio="169">
-            <div class="share-glow alt"></div>
-            <div class="share-quote small">“I think I found a reason”</div>
-            <div class="share-meta"><span>About You</span><span>Reality Club</span></div>
+          <div class="card-fan">
+            <div class="share-card ratio-169" data-ratio="169">
+              <div class="share-glow alt"></div>
+              <div class="share-quote small">“I think I found a reason”</div>
+              <div class="share-meta"><span>2112</span><span>Reality Club</span></div>
+            </div>
+            <div class="share-card ratio-916 is-active" data-ratio="916">
+              <div class="share-glow"></div>
+              <div class="share-quote">“I think I found a reason”</div>
+              <div class="share-meta"><span>2112</span><span>Reality Club</span></div>
+            </div>
+            <div class="share-card ratio-11" data-ratio="11">
+              <div class="share-glow alt"></div>
+              <div class="share-quote small">“to stay a little longer”</div>
+              <div class="share-meta"><span>2112</span><span>Reality Club</span></div>
+            </div>
+            <div class="share-card ratio-45" data-ratio="45">
+              <div class="share-glow warm"></div>
+              <div class="share-quote small">“and hold you closer”</div>
+              <div class="share-meta"><span>2112</span><span>Reality Club</span></div>
+            </div>
           </div>
           <div class="ratio-row" id="ratioRow" role="group" aria-label="Rasio bagikan">
             <button type="button" class="pill on" data-ratio="916" aria-pressed="true">9:16</button>
@@ -344,7 +371,7 @@
             <p class="recap-sub">Mendengarkan di 2026</p>
             <div class="recap-rows">
               <div><span>Artis teratas</span><strong>Reality Club</strong></div>
-              <div><span>Lagu teratas</span><strong>About You</strong></div>
+              <div><span>Lagu teratas</span><strong>2112</strong></div>
               <div><span>Streak</span><strong>6 hari 🔥</strong></div>
             </div>
             <div class="recap-bars"><i style="--h:32%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:54%"></i><i style="--h:82%"></i><i style="--h:70%"></i><i style="--h:94%"></i></div>
@@ -362,9 +389,30 @@
           <div class="personal-card">
             <p class="personal-label">Ikon aplikasi</p>
             <div class="icon-grid">
-              <span class="app-icon iv1"></span><span class="app-icon iv2"></span><span class="app-icon iv3"></span><span class="app-icon iv4"></span>
-              <span class="app-icon iv5"></span><span class="app-icon iv6"></span><span class="app-icon iv7"></span><span class="app-icon iv8"></span>
-              <span class="app-icon iv9"></span><span class="app-icon iv10"></span><span class="app-icon iv11"></span><span class="app-icon iv12"></span>
+              <span class="app-icon iv1"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv2"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv3"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv4"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv5"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv6"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv7"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv8"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv9"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv10"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv11"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+              <span class="app-icon iv12"><img src="assets/mark.png" alt="" loading="lazy" width="108" height="108" /></span>
+            </div>
+            <div class="icon-controls">
+              <div class="seg" id="iconShape" role="group" aria-label="Bentuk ikon">
+                <button type="button" class="on" data-shape="squircle" aria-pressed="true">Squircle</button>
+                <button type="button" data-shape="circle" aria-pressed="false">Bulat</button>
+                <button type="button" data-shape="rounded" aria-pressed="false">Kotak</button>
+              </div>
+              <div class="seg" id="iconSize" role="group" aria-label="Ukuran ikon">
+                <button type="button" data-size="sm" aria-pressed="false">S</button>
+                <button type="button" class="on" data-size="md" aria-pressed="true">M</button>
+                <button type="button" data-size="lg" aria-pressed="false">L</button>
+              </div>
             </div>
             <p class="personal-note">+ 8 varian lagi</p>
           </div>
@@ -378,10 +426,13 @@
               <button type="button" class="theme-swatch glass on" data-material="glass" aria-pressed="true">Kaca</button>
               <button type="button" class="theme-swatch flat" data-material="flat" aria-pressed="false">Datar</button>
             </div>
-            <div class="theme-preview" id="themePreview">
-              <span class="tp-art"></span>
-              <span class="tp-text"><strong>About You</strong><span>Reality Club</span></span>
-              <span class="tp-pill" id="tpPill">Kaca</span>
+            <div class="theme-preview-shell">
+              <div class="theme-preview" id="themePreview">
+                <span class="tp-art"></span>
+                <span class="tp-text"><strong>2112</strong><span>Reality Club</span></span>
+                <span class="tp-play"><svg class="ic"><use href="#i-play"/></svg></span>
+                <span class="tp-pill" id="tpPill">Kaca</span>
+              </div>
             </div>
             <p class="personal-note">Kaca cair aktif secara bawaan.</p>
           </div>
@@ -401,7 +452,7 @@
         <p class="download-sub">APK dari build terakhir. Android 8.0 atau lebih baru.</p>
 
         <div class="download-facts">
-          <span>Android 8.0+</span><span>APK · arm64-v8a</span><span>GPLv3</span><span>Tanpa iklan</span>
+          <span>Android 8.0+</span><span>APK</span><span>GPLv3</span><span>Tanpa iklan</span>
         </div>
 
         <div class="download-actions">
@@ -433,7 +484,7 @@
       </a>
       <p class="footer-tag">Musik yang mengikuti kamu.</p>
       <div class="footer-actions">
-        <button class="btn btn-small btn-ghost" type="button" data-donate>
+        <button class="btn btn-small btn-ghost" type="button" data-donate aria-label="Dukung Auva">
           <svg class="ic"><use href="#i-heart"/></svg> Dukung
         </button>
         <a class="btn btn-small btn-ghost" href="#unduh">
@@ -442,7 +493,7 @@
       </div>
     </div>
     <div class="footer-bottom wrap">
-      <span>© 2026 Auva · GPLv3</span>
+      <span>© 2026 Auva</span>
       <span>Dibuat untuk Android · Tanpa iklan</span>
     </div>
   </footer>
@@ -462,7 +513,7 @@
       </div>
 
       <div class="qris-frame">
-        <img id="qrisImage" src="assets/qris.jpg" alt="Kode QRIS untuk donasi Auva" width="1280" height="1280" />
+        <img id="qrisImage" src="assets/qris.jpg" alt="Kode QRIS untuk donasi Auva" width="1280" height="1280" loading="lazy" decoding="async" />
         <div class="qris-missing" id="qrisMissing" hidden>
           <span class="qris-word">QRIS</span>
           <p>Gambar QRIS belum tersedia.</p>
@@ -474,9 +525,9 @@
       <p class="modal-note">Pindai dengan e-wallet atau m-banking. Nominal bebas.</p>
 
       <div class="modal-actions">
-        <a class="btn btn-primary" id="qrisSave" href="assets/qris.jpg" download="qris-auva.jpg">
+        <button class="btn btn-primary" id="qrisSave" type="button">
           <svg class="ic"><use href="#i-download"/></svg> Simpan QRIS
-        </a>
+        </button>
         <button class="btn btn-ghost" id="qrisShare" type="button">
           <svg class="ic"><use href="#i-arrow"/></svg> Bagikan
         </button>
