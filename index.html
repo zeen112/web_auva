@@ -7,7 +7,8 @@
   <meta name="theme-color" content="#070708" />
   <title>Auva — Pemutar musik gratis untuk Android</title>
   <meta name="description" content="Auva adalah pemutar musik gratis untuk Android: lirik per kata, chord di atas lirik, Dynamic Island, offline, equalizer, dan Recap. Tanpa iklan, tanpa langganan." />
-  <link rel="icon" type="image/png" href="assets/app-icon.png" />
+  <link rel="icon" type="image/png" href="assets/app-icon-96.png" />
+  <link rel="preconnect" href="https://api.github.com" crossorigin />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -41,11 +42,10 @@
   </svg>
 
   <div class="mesh" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
 
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Auva, ke atas">
-      <img class="brand-mark" src="assets/app-icon.png" alt="" width="30" height="30" />
+      <img class="brand-mark" src="assets/app-icon-96.png" alt="" width="30" height="30" fetchpriority="high" />
       <span class="brand-name">Auva</span>
     </a>
     <nav class="nav-links" aria-label="Utama">
@@ -116,9 +116,6 @@
               <span class="round-btn"><svg class="ic"><use href="#i-more"/></svg></span>
             </div>
             <div class="art" id="heroArt">
-              <div class="art-blob b1"></div>
-              <div class="art-blob b2"></div>
-              <div class="art-blob b3"></div>
               <img class="art-img" id="heroCover" src="assets/covers/2112.jpg" alt="" width="300" height="300" />
               <div class="art-caption"><span id="heroArtTitle">2112</span><span id="heroArtArtist">Reality Club</span></div>
             </div>
@@ -444,7 +441,7 @@
       <div class="download-card reveal">
         <div class="download-glow"></div>
         <div class="download-head">
-          <img src="assets/app-icon.png" alt="" class="download-icon" width="72" height="72" />
+          <img src="assets/app-icon-192.png" alt="" class="download-icon" width="72" height="72" loading="lazy" decoding="async" />
           <div>
             <h2>Pasang Auva di Android-mu. <span class="version-badge" id="versionBadge">APK</span></h2>
           </div>
@@ -479,7 +476,7 @@
   <footer class="footer">
     <div class="footer-top wrap">
       <a class="brand" href="#top">
-        <img class="brand-mark" src="assets/app-icon.png" alt="" width="28" height="28" />
+        <img class="brand-mark" src="assets/app-icon-96.png" alt="" width="28" height="28" loading="lazy" decoding="async" />
         <span class="brand-name">Auva</span>
       </a>
       <p class="footer-tag">Musik yang mengikuti kamu.</p>
