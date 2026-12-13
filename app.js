@@ -597,6 +597,89 @@
     if (qrisImage.complete && qrisImage.naturalWidth === 0) unavailable();
   }
 
+  /* ---------------- feature list from the app README ---------------- */
+  const FEATURE_ICONS = [
+    [/lirik/i, "i-lyrics"],
+    [/chord/i, "i-styles"],
+    [/island/i, "i-island"],
+    [/spotify/i, "i-spotify"],
+    [/recap/i, "i-wave"],
+    [/ekualiser|equalizer/i, "i-eq"],
+    [/offline|unduh/i, "i-offline"],
+    [/kenali|mikrofon/i, "i-mic"],
+    [/ikon/i, "i-theme"],
+    [/panel/i, "i-panel"],
+    [/bagikan|poster/i, "i-styles"],
+    [/gaya suara/i, "i-styles"],
+    [/terang|gelap|tema/i, "i-theme"],
+  ];
+  const FALLBACK_FEATURES = [
+    "Lirik yang ikut jalan", "Chord gitar yang pas dengan lagunya", "Dynamic Island di atas aplikasi lain",
+    "Bagikan lirik sebagai gambar atau video", "Bawa playlist dari Spotify", "Poster lagu yang bisa jadi video",
+    "Auva Recap", "Ekualiser yang mudah", "Gaya suara", "Kenali lagu", "Semua dari satu panel",
+    "20 pilihan ikon", "Unduh untuk offline", "Terang atau gelap",
+  ].map((title) => ({ title }));
+  function featureIcon(title) {
+    const hit = FEATURE_ICONS.find(([pattern]) => pattern.test(title));
+    return hit ? hit[1] : "i-flame";
+  }
+  async function loadFeatures() {
+    const grid = $("featureGrid");
+    if (!grid) return;
+    let data = null;
+    try {
+      const res = await fetch("https://raw.githubusercontent.com/zeen112/Auva-downloads/main/features.json", { cache: "no-cache" });
+      if (res.ok) data = await res.json();
+    } catch { /* offline: the fallback list keeps the section useful */ }
+    const features = Array.isArray(data?.features) && data.features.length ? data.features : FALLBACK_FEATURES;
+    grid.textContent = "";
+    features.forEach((feature, index) => {
+      const card = document.createElement("article");
+      card.className = "feature-card";
+      const top = document.createElement("div");
+      top.className = "fc-top";
+      const badge = document.createElement("span");
+      badge.className = "fc-icon";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "ic");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      use.setAttribute("href", `#${featureIcon(feature.title || "")}`);
+      svg.append(use);
+      badge.append(svg);
+      const num = document.createElement("span");
+      num.className = "fc-num";
+      num.textContent = String(index + 1).padStart(2, "0");
+      top.append(badge, num);
+      const title = document.createElement("h4");
+      title.textContent = feature.title || "";
+      card.append(top, title);
+      if (feature.description) {
+        const desc = document.createElement("p");
+        desc.textContent = feature.description;
+        card.append(desc);
+      }
+      grid.append(card);
+    });
+    const more = $("featureMore");
+    if (more) {
+      more.textContent = "";
+      const extras = Array.isArray(data?.more) ? data.more : [];
+      extras.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "pill";
+        chip.textContent = item;
+        more.append(chip);
+      });
+      more.hidden = extras.length === 0;
+    }
+    const updated = $("featureUpdated");
+    if (updated) {
+      updated.textContent = data?.updated_at
+        ? `Diperbarui otomatis · ${date(data.updated_at)}`
+        : "Diperbarui otomatis dari README aplikasi";
+    }
+  }
+
   /* ---------------- keep the page out of inspect tools ---------------- */
   document.addEventListener("contextmenu", (event) => event.preventDefault());
   document.addEventListener("keydown", (event) => {
@@ -614,11 +697,14 @@
 
   applyTrack(0);
   setPlaying(!reduced);
+  loadFeatures();
   initDownload();
 
-  // Keep the version and download link current while the page stays open.
+  // Keep the version, download link, and feature list current while the page stays open.
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) initDownload();
+    if (document.hidden) return;
+    initDownload();
+    loadFeatures();
   });
   setInterval(() => {
     if (!document.hidden) initDownload();
