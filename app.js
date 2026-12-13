@@ -676,7 +676,7 @@
     if (updated) {
       updated.textContent = data?.updated_at
         ? `Diperbarui otomatis · ${date(data.updated_at)}`
-        : "Diperbarui otomatis dari README aplikasi";
+        : "Diperbarui otomatis dari aplikasi";
     }
   }
 
