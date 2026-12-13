@@ -40,7 +40,7 @@
   };
   const cleanVersion = (tag) => (tag || "").replace(/^v/, "").replace(/\.\d{10}$/, "");
   async function json(url) {
-    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+    const res = await fetch(url, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" });
     if (!res.ok) throw new Error(`GitHub ${res.status}`);
     return res.json();
   }
@@ -615,4 +615,12 @@
   applyTrack(0);
   setPlaying(!reduced);
   initDownload();
+
+  // Keep the version and download link current while the page stays open.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) initDownload();
+  });
+  setInterval(() => {
+    if (!document.hidden) initDownload();
+  }, 600000);
 })();
