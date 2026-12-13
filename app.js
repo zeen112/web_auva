@@ -1,8 +1,8 @@
 /* Auva download site — live download metadata and interactive previews. */
 (() => {
-  const REPO = "zeen112/Auva";
+  const REPO = "zeen112/Auva-hybrid";
   const API = `https://api.github.com/repos/${REPO}`;
-  const WORKFLOW = `${API}/actions/workflows/android.yml/runs?status=success&per_page=1`;
+  const WORKFLOW = `${API}/actions/runs?status=success&per_page=1`;
   const $ = (id) => document.getElementById(id);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
