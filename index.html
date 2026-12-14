@@ -464,7 +464,7 @@
         </div>
 
         <div class="download-actions">
-          <a class="btn btn-primary btn-xl" id="downloadBtn" href="https://github.com/zeen112/Auva-downloads/releases/latest">
+          <a class="btn btn-primary btn-xl" id="downloadBtn" href="https://github.com/zeen112/Auva/releases/latest">
             <svg class="ic"><use href="#i-download"/></svg>
             <span class="btn-stack"><strong>Unduh APK</strong><small id="downloadMeta">Menyiapkan tautan…</small></span>
           </a>
@@ -480,6 +480,13 @@
           <li><span class="step-n">02</span><div><strong>Izinkan pemasangan</strong><p>Jika diminta, aktifkan “Instal aplikasi tak dikenal” untuk browser atau pengelola berkas.</p></div></li>
           <li><span class="step-n">03</span><div><strong>Pasang &amp; buka</strong><p>Buka APK, pilih Pasang, lalu masuk ke perpustakaanmu.</p></div></li>
         </ol>
+
+        <details class="download-note">
+          <summary>Muncul peringatan Google Play Protect saat memasang?</summary>
+          <p><strong>Kalau tidak ingin mematikan Play Protect:</strong> ketuk “Pindai aplikasi” pada dialog. Play Protect tetap aktif, aplikasi dipindai, lalu instalasi bisa dilanjutkan. Cara lain yang lebih mulus: pasang lewat adb atau Shizuku (<code>adb install -r Auva.apk</code>) atau installer yang mendukung Shizuku; dialog sideload tidak muncul di jalur itu.</p>
+          <p><strong>Kalau memilih mematikan Play Protect:</strong> buka Play Store → foto profil → Play Protect → ikon pengaturan → matikan “Pindai aplikasi dengan Play Protect”. Setelah APK terpasang, nyalakan kembali. Ini tidak disarankan karena mengurangi perlindungan perangkat.</p>
+          <p>Peringatan ini wajar untuk APK di luar Play Store, termasuk saat update, dan bukan berarti aplikasinya berbahaya. Jangan pilih “Jangan instal APK” kecuali kamu memang ingin membatalkan.</p>
+        </details>
       </div>
     </section>
   </main>

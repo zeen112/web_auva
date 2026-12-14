@@ -1,6 +1,6 @@
 /* Auva download site — live download metadata and interactive previews. */
 (() => {
-  const REPO = "zeen112/Auva-downloads";
+  const REPO = "zeen112/Auva";
   const API = `https://api.github.com/repos/${REPO}`;
   const WORKFLOW = `${API}/actions/runs?status=success&per_page=1`;
   const $ = (id) => document.getElementById(id);
